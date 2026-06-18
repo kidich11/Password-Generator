@@ -1,0 +1,498 @@
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bartle&display=swap');
+
+:root {
+    --main-font: "BBH Bartle", sans-serif;
+
+    --black: #0a0a0a;
+    --black-soft: #141414;
+    --black-card: #1a1a1a;
+    --black-border: #2a2a2a;
+
+    --toxic: #39ff14;
+    --toxic-dim: #2ecc12;
+    --toxic-glow: rgba(57, 255, 20, 0.25);
+
+    --white: #ffffff;
+    --white-muted: rgba(255, 255, 255, 0.65);
+    --white-faint: rgba(255, 255, 255, 0.12);
+
+    --purple: #9b5de5;
+    --purple-dim: #7b3fc9;
+    --purple-glow: rgba(155, 93, 229, 0.3);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--main-font);
+    background: var(--black);
+    color: var(--white);
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+a:hover {
+    color: var(--toxic);
+}
+
+#app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse 60% 40% at 80% 0%, var(--purple-glow), transparent),
+        radial-gradient(ellipse 50% 30% at 10% 100%, var(--toxic-glow), transparent),
+        var(--black-soft);
+}
+
+/* ── Header ── */
+
+header {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--black-border);
+}
+
+.logo {
+    font-family: var(--main-font);
+    font-size: 1.6rem;
+    color: var(--toxic);
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 20px var(--toxic-glow);
+}
+
+nav ul {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+}
+
+nav li {
+    font-size: 0.85rem;
+    color: var(--white-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ── Buttons ── */
+
+.btn {
+    font-family: var(--main-font);
+    cursor: pointer;
+    border: none;
+    background: none;
+    color: var(--white);
+    transition: all 0.2s;
+}
+
+.btn-primary {
+    padding: 0.55rem 1.4rem;
+    background: var(--toxic);
+    color: var(--black);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-radius: 4px;
+    box-shadow: 0 0 16px var(--toxic-glow);
+}
+
+.btn-primary:hover {
+    background: var(--white);
+    box-shadow: 0 0 24px var(--toxic-glow);
+}
+
+.btn-ghost {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 0.9rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--purple);
+    border: 1px solid var(--purple);
+    border-radius: 4px;
+}
+
+.btn-ghost:hover {
+    background: var(--purple);
+    color: var(--white);
+    box-shadow: 0 0 16px var(--purple-glow);
+}
+
+.icon-refresh {
+    font-size: 1.1rem;
+    line-height: 1;
+}
+
+.btn-copy {
+    flex-shrink: 0;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--black);
+    background: var(--toxic);
+    border: none;
+    border-radius: 4px;
+    box-shadow: 0 0 14px var(--toxic-glow);
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.btn-copy:hover {
+    background: var(--white);
+    box-shadow: 0 0 20px var(--toxic-glow);
+}
+
+.btn-step {
+    width: 2.2rem;
+    height: 2.2rem;
+    font-size: 1.2rem;
+    line-height: 1;
+    color: var(--white);
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 4px;
+}
+
+.btn-step:hover {
+    border-color: var(--toxic);
+    color: var(--toxic);
+    box-shadow: 0 0 10px var(--toxic-glow);
+}
+
+/* ── Main ── */
+
+main {
+    flex: 1;
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+/* ── Hero ── */
+
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: 0.02em;
+}
+
+.hero h1 .accent {
+    color: var(--purple);
+    text-shadow: 0 0 30px var(--purple-glow);
+}
+
+.hero-desc {
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--white-muted);
+    max-width: 420px;
+}
+
+/* ── Password result ── */
+
+.password-result {
+    position: relative;
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid var(--toxic);
+    background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, var(--toxic-glow), transparent 70%),
+        radial-gradient(ellipse 60% 50% at 100% 100%, var(--purple-glow), transparent 60%),
+        var(--black);
+    box-shadow:
+        0 0 40px var(--toxic-glow),
+        0 0 80px rgba(155, 93, 229, 0.15),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    animation: result-glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes result-glow {
+    from {
+        box-shadow:
+            0 0 30px var(--toxic-glow),
+            0 0 60px rgba(155, 93, 229, 0.1),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+    to {
+        box-shadow:
+            0 0 50px rgba(57, 255, 20, 0.4),
+            0 0 100px rgba(155, 93, 229, 0.25),
+            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+}
+
+.password-result-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.password-result-header h2 {
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--toxic);
+    text-shadow: 0 0 12px var(--toxic-glow);
+}
+
+.password-result-body {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(57, 255, 20, 0.2);
+    border-radius: 8px;
+}
+
+.password-value {
+    font-family: var(--main-font);
+    font-size: clamp(1.1rem, 3vw, 1.75rem);
+    color: var(--white);
+    letter-spacing: 0.12em;
+    text-shadow: 0 0 20px var(--toxic-glow);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+}
+
+/* ── Controls ── */
+
+.controls-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.length-control,
+.app-settings {
+    background: var(--black-card);
+    border: 1px solid var(--black-border);
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.control-label {
+    display: block;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--white-muted);
+    margin-bottom: 1rem;
+}
+
+.length-stepper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.length-value {
+    font-size: 2.5rem;
+    color: var(--purple);
+    min-width: 3.5rem;
+    text-align: center;
+    text-shadow: 0 0 20px var(--purple-glow);
+}
+
+/* ── Range slider ── */
+
+.range-wrap {
+    position: relative;
+}
+
+.range-input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    background: var(--black-border);
+    border-radius: 3px;
+    outline: none;
+    cursor: pointer;
+}
+
+.range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    background: var(--toxic);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--toxic-glow);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.range-input::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+}
+
+.range-input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: var(--toxic);
+    border: none;
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--toxic-glow);
+    cursor: pointer;
+}
+
+.range-input::-moz-range-track {
+    height: 6px;
+    background: var(--black-border);
+    border-radius: 3px;
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    color: var(--white-muted);
+}
+
+/* ── Checkboxes ── */
+
+.settings-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.checkbox-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    background: var(--black);
+    border: 1px solid var(--black-border);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: border-color 0.2s;
+}
+
+.checkbox-card:hover {
+    border-color: var(--purple-dim);
+}
+
+.checkbox-card input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.checkbox-box {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--purple);
+    border-radius: 3px;
+    position: relative;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.checkbox-card input:checked + .checkbox-box {
+    background: var(--purple);
+    box-shadow: 0 0 10px var(--purple-glow);
+}
+
+.checkbox-card input:checked + .checkbox-box::after {
+    content: "✓";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.7rem;
+    color: var(--white);
+}
+
+.checkbox-text {
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ── Footer ── */
+
+footer {
+    max-width: 960px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem;
+    border-top: 1px solid var(--black-border);
+    text-align: center;
+}
+
+footer p {
+    font-size: 0.75rem;
+    color: var(--white-muted);
+    letter-spacing: 0.05em;
+}
+
+/* ── Responsive ── */
+
+@media (max-width: 640px) {
+    header {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        height: auto;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+    }
+
+    nav ul {
+        justify-content: center;
+    }
+
+    .controls-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .password-result {
+        padding: 1.25rem;
+    }
+
+    .password-result-body {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .password-value {
+        font-size: 1rem;
+        white-space: normal;
+        word-break: break-all;
+    }
+}

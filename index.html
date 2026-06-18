@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./style.css">
+    <script src="./index.js" defer></script>
+    <title>PG — Password Generator</title>
+</head>
+<body>
+
+    <div id="app">
+
+        <header>
+            <div class="logo">PG</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Password storage</a></li>
+                    <li><a href="#">About us</a></li>
+                </ul>
+            </nav>
+            <button class="btn btn-primary">Generate</button>
+        </header>
+
+        <main>
+            <section class="hero">
+                <h1>Secure passwords<br><span class="accent">in one click</span></h1>
+                <p class="hero-desc">Настрой длину и набор символов — получи надёжный пароль мгновенно.</p>
+            </section>
+
+            <section class="controls-panel">
+                <div class="length-control">
+                    <label class="control-label">Password length</label>
+                    <div class="length-stepper">
+                        <button class="btn btn-step" id="btn-decr" aria-label="Decrease length">−</button>
+                        <div class="length-value" id="cher-len">16</div>
+                        <button class="btn btn-step" id="btn-incr" aria-label="Increase length">+</button>
+                    </div>
+                    <div class="range-wrap">
+                        <input type="range" min="4" max="64" value="16" class="range-input">
+                        <div class="range-labels">
+                            <span>4</span>
+                            <span>64</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="app-settings">
+                    <p class="control-label">Character set</p>
+                    <div class="settings-grid">
+                        <label class="checkbox-card">
+                            <input check-uppercase type="checkbox" >
+                            <span class="checkbox-box"></span>
+                            <span class="checkbox-text">Uppercase</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input id="check-digits" type="checkbox" >
+                            <span class="checkbox-box"></span>
+                            <span class="checkbox-text">Digits</span>
+                        </label>
+                        <label class="checkbox-card">
+                            <input id="check-symbols" type="checkbox" >
+                            <span class="checkbox-box"></span>
+                            <span class="checkbox-text">Symbols</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="password-result" aria-live="polite">
+                <div class="password-result-header">
+                    <h2>Your password</h2>
+                    <button class="btn btn-ghost" id="refresh-token">
+                        <span class="icon-refresh">↻</span>
+                        Refresh
+                    </button>
+                </div>
+                <div class="password-result-body">
+                    <code class="password-value" id="generated-password">your password</code>
+                    <button class="btn btn-copy" aria-label="Copy password">Copy</button>
+                </div>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>PG © 2026 — your keys, your rules</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
